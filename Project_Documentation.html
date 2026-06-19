@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Care — Project Documentation</title>
+  <style>
+    /* ── Print / Word styles ─────────────────────── */
+    @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Calibri:wght@400;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+      font-size: 12pt;
+      color: #1a1a1a;
+      background: #e8e8e8;
+      line-height: 1.6;
+    }
+
+    /* Page wrapper */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      margin: 20px auto;
+      padding: 25.4mm 25.4mm 25.4mm 31.8mm;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      position: relative;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      min-height: 260mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-bottom: 3px solid #1a56db;
+      padding-bottom: 32px;
+      margin-bottom: 40px;
+    }
+
+    .cover-logo {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #1a56db, #06b6d4);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 24px;
+      color: #fff;
+    }
+
+    .cover-page h1 {
+      font-size: 28pt;
+      font-weight: 700;
+      color: #1a56db;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .cover-page h2 {
+      font-size: 14pt;
+      font-weight: 400;
+      color: #374151;
+      margin-bottom: 40px;
+    }
+
+    .cover-meta {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 20px 40px;
+      background: #f9fafb;
+      margin: 24px 0;
+      text-align: left;
+    }
+
+    .cover-meta table { width: 100%; border-collapse: collapse; }
+    .cover-meta td { padding: 6px 12px; font-size: 11pt; }
+    .cover-meta td:first-child { font-weight: 700; color: #374151; width: 140px; }
+    .cover-meta td:last-child { color: #1f2937; }
+
+    .cover-badge {
+      display: inline-block;
+      background: #1a56db;
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 99px;
+      font-size: 10pt;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-top: 16px;
+    }
+
+    /* TOC */
+    .toc { margin-bottom: 32px; }
+    .toc-title { font-size: 15pt; font-weight: 700; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 6px; margin-bottom: 16px; }
+    .toc-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dotted #d1d5db; font-size: 11pt; }
+    .toc-item a { color: #1a56db; text-decoration: none; }
+    .toc-item .pg { color: #6b7280; }
+    .toc-h2 { padding-left: 16px; font-size: 10.5pt; }
+    .toc-h3 { padding-left: 32px; font-size: 10pt; color: #374151; }
+
+    /* Section headings */
+    h1.section {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #1a56db, #0e9fba);
+      padding: 14px 20px;
+      border-radius: 6px;
+      margin: 32px 0 20px;
+      letter-spacing: 0.01em;
+    }
+
+    h2.section {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #1a56db;
+      border-left: 4px solid #1a56db;
+      padding: 4px 0 4px 12px;
+      margin: 24px 0 12px;
+    }
+
+    h3.section {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #374151;
+      margin: 18px 0 8px;
+    }
+
+    h4.section {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #6b7280;
+      margin: 14px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Body text */
+    p { margin-bottom: 10px; text-align: justify; font-size: 11.5pt; line-height: 1.7; color: #1f2937; }
+    ul, ol { margin: 8px 0 12px 24px; }
+    li { margin-bottom: 5px; font-size: 11.5pt; line-height: 1.6; color: #1f2937; }
+    li strong { color: #1a1a1a; }
+
+    /* Tables */
+    table.doc {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 10.5pt;
+    }
+
+    table.doc th {
+      background: #1a56db;
+      color: #fff;
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 10pt;
+    }
+
+    table.doc td {
+      padding: 8px 12px;
+      border: 1px solid #e5e7eb;
+      vertical-align: top;
+      color: #1f2937;
+    }
+
+    table.doc tr:nth-child(even) td { background: #f9fafb; }
+    table.doc tr:hover td { background: #eff6ff; }
+
+    /* Workflow diagram boxes */
+    .workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 20px 0;
+    }
+
+    .wf-step {
+      display: flex;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .wf-num {
+      width: 40px;
+      background: #1a56db;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14pt;
+      flex-shrink: 0;
+      border-radius: 6px 0 0 6px;
+    }
+
+    .wf-content {
+      flex: 1;
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-left: none;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .wf-content h4 { font-size: 11pt; font-weight: 700; color: #1e3a8a; margin-bottom: 4px; }
+    .wf-content p { font-size: 10pt; color: #374151; margin: 0; text-align: left; }
+    .wf-arrow { text-align: center; color: #1a56db; font-size: 16pt; line-height: 1; padding: 2px 0; }
+
+    /* Problem-Solution cards */
+    .prob-sol {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      margin: 16px 0;
+      overflow: hidden;
+    }
+
+    .prob-header {
+      background: #fef2f2;
+      border-bottom: 1px solid #fecaca;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prob-header strong { color: #991b1b; font-size: 11pt; }
+
+    .sol-header {
+      background: #f0fdf4;
+      border-bottom: 1px solid #bbf7d0;
+      border-top: 1px solid #e5e7eb;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sol-header strong { color: #166534; font-size: 11pt; }
+
+    .prob-body, .sol-body {
+      padding: 10px 16px;
+      font-size: 10.5pt;
+      color: #374151;
+      line-height: 1.6;
+    }
+
+    /* Tech stack cards */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .tech-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      background: #fafafa;
+    }
+
+    .tech-card .icon { font-size: 20pt; margin-bottom: 6px; }
+    .tech-card h4 { font-size: 10.5pt; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+    .tech-card p { font-size: 9.5pt; color: #6b7280; margin: 0; text-align: left; }
+
+    /* SDLC phase boxes */
+    .sdlc-phase {
+      display: flex;
+      gap: 0;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+    }
+
+    .sdlc-label {
+      width: 130px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #fff;
+      padding: 12px 8px;
+      line-height: 1.3;
+    }
+
+    .sdlc-label.req { background: #7c3aed; }
+    .sdlc-label.sys { background: #1d4ed8; }
+    .sdlc-label.des { background: #0369a1; }
+    .sdlc-label.impl { background: #065f46; }
+    .sdlc-label.test { background: #92400e; }
+    .sdlc-label.dep { background: #991b1b; }
+    .sdlc-label.maint { background: #374151; }
+
+    .sdlc-body {
+      flex: 1;
+      padding: 10px 14px;
+      background: #fff;
+    }
+
+    .sdlc-body h4 { font-size: 10.5pt; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+    .sdlc-body p { font-size: 10pt; color: #374151; margin: 0; text-align: left; }
+    .sdlc-body ul { margin: 4px 0 0 16px; }
+    .sdlc-body li { font-size: 9.5pt; margin-bottom: 2px; }
+
+    /* Info boxes */
+    .info-box {
+      border-left: 4px solid #1a56db;
+      background: #eff6ff;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin: 14px 0;
+    }
+
+    .info-box.green { border-color: #16a34a; background: #f0fdf4; }
+    .info-box.amber { border-color: #d97706; background: #fffbeb; }
+    .info-box.red { border-color: #dc2626; background: #fef2f2; }
+
+    .info-box p { margin: 0; font-size: 10.5pt; text-align: left; }
+    .info-box strong { color: #1e3a8a; }
+    .info-box.green strong { color: #14532d; }
+    .info-box.amber strong { color: #78350f; }
+    .info-box.red strong { color: #7f1d1d; }
+
+    /* Role pills */
+    .role-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 9.5pt;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .role-pill.student { background: #ede9fe; color: #5b21b6; }
+    .role-pill.incharge { background: #cffafe; color: #155e75; }
+    .role-pill.provider { background: #fef3c7; color: #92400e; }
+    .role-pill.admin { background: #dcfce7; color: #14532d; }
+
+    /* Status dots */
+    .status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .dot-blue { background: #1a56db; }
+    .dot-cyan { background: #06b6d4; }
+    .dot-amber { background: #d97706; }
+    .dot-green { background: #16a34a; }
+    .dot-red { background: #dc2626; }
+    .dot-gray { background: #9ca3af; }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 28px 0;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: 2px solid #e5e7eb;
+      padding-top: 12px;
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9pt;
+      color: #9ca3af;
+    }
+
+    /* Highlight */
+    mark { background: #fef9c3; padding: 0 3px; border-radius: 3px; }
+
+    /* Page break for print */
+    .page-break { page-break-before: always; margin-top: 0; padding-top: 0; }
+
+    /* Print styles */
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .page { margin: 0; padding: 25.4mm 25.4mm 25.4mm 31.8mm; box-shadow: none; width: 100%; }
+      .no-print { display: none !important; }
+      h1.section { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .wf-num, .sdlc-label, table.doc th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* Print button */
+    .print-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: flex;
+      gap: 10px;
+    }
+
+    .print-btn {
+      background: #1a56db;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 13pt;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(26,86,219,0.4);
+      transition: all 0.2s;
+    }
+
+    .print-btn:hover { background: #1e40af; transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+
+<!-- Print bar -->
+<div class="print-bar no-print">
+  <button class="print-btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     COVER PAGE
+═══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="cover-page">
+    <div class="cover-logo">🏠</div>
+    <h1>Hostel Care</h1>
+    <h2>Hostel Maintenance Management System</h2>
+    <h2 style="font-size:12pt;color:#6b7280;margin-bottom:0">Project Documentation Report</h2>
+
+    <div class="cover-meta" style="width:100%;max-width:400px;margin-top:32px">
+      <table>
+        <tr><td>Project Name</td><td>Hostel Maintenance Management System (HMMS)</td></tr>
+        <tr><td>Document Type</td><td>Full Project Documentation</td></tr>
+        <tr><td>Version</td><td>1.0 — Initial Release</td></tr>
+        <tr><td>Date</td><td>June 15, 2026</td></tr>
+        <tr><td>Prepared By</td><td>Development Team</td></tr>
+        <tr><td>Status</td><td>✅ Prototype Complete</td></tr>
+      </table>
+    </div>
+
+    <div class="cover-badge">CONFIDENTIAL — INTERNAL USE ONLY</div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-item"><a href="#s1">1. Project Overview</a><span class="pg">2</span></div>
+    <div class="toc-item toc-h2"><a href="#s1-1">1.1 Introduction & Purpose</a><span class="pg">2</span></div>
+    <div class="toc-item toc-h2"><a href="#s1-2">1.2 Project Scope</a><span class="pg">2</span></div>
+    <div class="toc-item toc-h2"><a href="#s1-3">1.3 Objectives</a><span class="pg">2</span></div>
+    <div class="toc-item"><a href="#s2">2. User Roles & Features</a><span class="pg">3</span></div>
+    <div class="toc-item"><a href="#s3">3. Project Workflow</a><span class="pg">4</span></div>
+    <div class="toc-item toc-h2"><a href="#s3-1">3.1 Complaint Lifecycle Workflow</a><span class="pg">4</span></div>
+    <div class="toc-item toc-h2"><a href="#s3-2">3.2 System Architecture Flow</a><span class="pg">4</span></div>
+    <div class="toc-item toc-h2"><a href="#s3-3">3.3 Notification Workflow</a><span class="pg">5</span></div>
+    <div class="toc-item"><a href="#s4">4. Software Development Lifecycle (SDLC)</a><span class="pg">5</span></div>
+    <div class="toc-item toc-h2"><a href="#s4-1">4.1 SDLC Model Used</a><span class="pg">5</span></div>
+    <div class="toc-item toc-h2"><a href="#s4-2">4.2 Phase Details</a><span class="pg">5</span></div>
+    <div class="toc-item"><a href="#s5">5. Problems Faced & Solutions</a><span class="pg">7</span></div>
+    <div class="toc-item"><a href="#s6">6. Database Schema</a><span class="pg">9</span></div>
+    <div class="toc-item"><a href="#s7">7. API Design & Endpoints</a><span class="pg">10</span></div>
+    <div class="toc-item"><a href="#s8">8. Technology Stack</a><span class="pg">11</span></div>
+    <div class="toc-item"><a href="#s9">9. UI/UX Design Decisions</a><span class="pg">12</span></div>
+    <div class="toc-item"><a href="#s10">10. Service Categories</a><span class="pg">12</span></div>
+    <div class="toc-item"><a href="#s11">11. Future Enhancements</a><span class="pg">13</span></div>
+    <div class="toc-item"><a href="#s12">12. Conclusion</a><span class="pg">13</span></div>
+  </div>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>June 2026 · Confidential</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 1: PROJECT OVERVIEW
+═══════════════════════════════════════════════════════════ -->
+<div class="page" id="s1">
+  <h1 class="section">1. Project Overview</h1>
+
+  <h2 class="section" id="s1-1">1.1 Introduction & Purpose</h2>
+  <p>
+    The <strong>Hostel Maintenance Management System (HMMS)</strong>, branded as <mark>Hostel Care</mark>, is a comprehensive digital platform designed to streamline the process of reporting, tracking, and resolving maintenance issues in student hostels. The system acts as a bridge between students, hostel management, and external service providers — eliminating the inefficiencies of traditional paper-based or verbal complaint reporting.
+  </p>
+  <p>
+    In many educational institutions, maintenance complaints are communicated verbally or through physical complaint books, leading to delays, loss of information, and lack of accountability. Hostel Care digitises this entire process, enabling real-time tracking, automated notifications, and analytics-driven decision-making.
+  </p>
+
+  <div class="info-box">
+    <p><strong>Core Mission:</strong> To reduce the average maintenance resolution time and improve student living standards through technology-driven transparency and accountability.</p>
+  </div>
+
+  <h2 class="section" id="s1-2">1.2 Project Scope</h2>
+  <p>The project covers the following functional boundaries:</p>
+  <ul>
+    <li><strong>In-Scope:</strong> Student complaint submission, In-charge verification, service provider assignment, status tracking, feedback collection, analytics dashboards, user management, and hostel management.</li>
+    <li><strong>Out-of-Scope (Current Phase):</strong> Payment processing, physical inventory management, external API integrations, multi-language support.</li>
+    <li><strong>Target Users:</strong> Hostel students, Hostel In-Charges, Maintenance Service Providers, System Administrators.</li>
+    <li><strong>Deployment Target:</strong> Web browser (accessible on mobile and desktop).</li>
+  </ul>
+
+  <h2 class="section" id="s1-3">1.3 Project Objectives</h2>
+  <ol>
+    <li>Provide students with a <strong>simple, fast interface</strong> to report maintenance issues with image evidence.</li>
+    <li>Enable hostel in-charges to <strong>efficiently triage and route</strong> complaints to the correct service providers.</li>
+    <li>Give service providers a <strong>structured job management</strong> interface with accept/reject and proof-of-completion upload.</li>
+    <li>Provide administrators with <strong>real-time analytics</strong> to monitor system-wide performance.</li>
+    <li>Establish a <strong>transparent feedback loop</strong> — students rate completed services, providers build reputation scores.</li>
+    <li>Ensure the system is <strong>mobile-responsive</strong> for use on any device.</li>
+  </ol>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>Section 1: Project Overview</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 2: USER ROLES & FEATURES
+═══════════════════════════════════════════════════════════ -->
+<div class="page" id="s2">
+  <h1 class="section">2. User Roles & Features</h1>
+
+  <p>The system defines four distinct user roles, each with a separate portal, navigation, and permissions.</p>
+
+  <h2 class="section">2.1 Student Portal</h2>
+  <p><span class="role-pill student">Role: Student</span> Any student residing in a registered hostel.</p>
+  <table class="doc">
+    <thead><tr><th>Feature</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Secure Login & Registration</td><td>Self-registration with name, email, hostel, room number, and password. Session-based authentication.</td></tr>
+      <tr><td>Submit Complaint</td><td>Form with category (9 types), priority (4 levels), title, description, and optional image uploads.</td></tr>
+      <tr><td>Track Complaint Status</td><td>Real-time status display across 7 stages: Submitted → Verified → Assigned → In Progress → Completed → Closed → Rejected.</td></tr>
+      <tr><td>View Complaint History</td><td>Filterable list with search by title, ticket ID, category, status, and priority.</td></tr>
+      <tr><td>Complaint Detail & Timeline</td><td>Full modal view showing every status change with timestamps and notes from in-charge and provider.</td></tr>
+      <tr><td>Submit Feedback</td><td>Star rating (1–5) with comment after issue is resolved. Updates provider's average rating.</td></tr>
+      <tr><td>Notifications</td><td>In-app bell with unread count. Notified on verification, assignment, and resolution.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">2.2 Hostel In-Charge Portal</h2>
+  <p><span class="role-pill incharge">Role: In-Charge</span> Assigned administrator for a specific hostel.</p>
+  <table class="doc">
+    <thead><tr><th>Feature</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard</td><td>6 KPI cards, category bar chart, status pie chart, urgent actions panel (emergency/high priority items).</td></tr>
+      <tr><td>All Complaints View</td><td>Full data table with search, status filter, priority filter. Shows student name, room, provider, date.</td></tr>
+      <tr><td>Verify Complaints</td><td>One-click verification directly from table or from complaint detail view.</td></tr>
+      <tr><td>Reject Complaints</td><td>Reject invalid/duplicate complaints with automatic student notification.</td></tr>
+      <tr><td>Assign Provider</td><td>Smart modal that highlights specialist providers (by category), shows rating and job count. Adds in-charge note.</td></tr>
+      <tr><td>Reports & Analytics</td><td>Category horizontal bar chart, status doughnut chart, provider performance table with ratings.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">2.3 Service Provider Portal</h2>
+  <p><span class="role-pill provider">Role: Provider</span> External maintenance service professionals.</p>
+  <table class="doc">
+    <thead><tr><th>Feature</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Dashboard</td><td>Performance ring (completion rate %), job stats, pending job alerts with priority indicators.</td></tr>
+      <tr><td>Assigned Jobs List</td><td>Three-tab view: Pending / In Progress / Completed. Each tab shows count badges.</td></tr>
+      <tr><td>Accept / Reject Assignment</td><td>Accept starts the job (moves to "In Progress"). Reject returns it to the in-charge for re-assignment.</td></tr>
+      <tr><td>Update Work Status</td><td>Mark complete with a mandatory completion note and optional proof-of-work image upload.</td></tr>
+      <tr><td>Performance Metrics</td><td>Rating distribution bar chart, average star score, recent student reviews with complaint references.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">2.4 Admin Portal</h2>
+  <p><span class="role-pill admin">Role: Admin</span> System administrator with full control.</p>
+  <table class="doc">
+    <thead><tr><th>Feature</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>System Dashboard</td><td>6 system-wide KPIs, status bar chart, priority doughnut, user role pie chart, recent activity feed.</td></tr>
+      <tr><td>Manage Users</td><td>Full CRUD: add users of any role, edit name/email/phone/status, activate/deactivate accounts, search and filter by role.</td></tr>
+      <tr><td>Manage Hostels</td><td>Add/edit hostels: name, location, total rooms, wings/blocks, assign in-charge. Hostel cards show complaint summaries.</td></tr>
+      <tr><td>Manage Providers</td><td>Provider cards showing specializations, ratings, active/completed job counts. Deactivate/edit options.</td></tr>
+      <tr><td>System Reports</td><td>Category horizontal bar chart, status doughnut, provider leaderboard ranked by rating with medals (🥇🥈🥉).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>Section 2: User Roles & Features</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 3: PROJECT WORKFLOW
+═══════════════════════════════════════════════════════════ -->
+<div class="page" id="s3">
+  <h1 class="section">3. Project Workflow</h1>
+
+  <h2 class="section" id="s3-1">3.1 Complaint Lifecycle Workflow</h2>
+  <p>Every maintenance complaint passes through a structured 7-stage lifecycle, ensuring accountability at each step:</p>
+
+  <div class="workflow">
+    <div class="wf-step">
+      <div class="wf-num">1</div>
+      <div class="wf-content">
+        <h4>🟦 SUBMITTED — Student Submits Complaint</h4>
+        <p>Student logs in → fills complaint form (category, priority, description, optional images) → complaint created with unique Ticket ID (e.g. HMMS-0007) → status = <em>Submitted</em> → In-Charge notified immediately.</p>
+      </div>
+    </div>
+    <div class="wf-arrow">↓</div>
+    <div class="wf-step">
+      <div class="wf-num">2</div>
+      <div class="wf-content">
+        <h4>🟦 VERIFIED — In-Charge Reviews & Approves</h4>
+        <p>In-Charge opens the complaint dashboard → reviews details → either <strong>Verifies</strong> (confirms it's a legitimate issue) or <strong>Rejects</strong> (duplicate/invalid) → student notified of outcome → status = <em>Verified</em>.</p>
+      </div>
+    </div>
+    <div class="wf-arrow">↓</div>
+    <div class="wf-step">
+      <div class="wf-num">3</div>
+      <div class="wf-content">
+        <h4>🟧 ASSIGNED — Service Provider Allocated</h4>
+        <p>In-Charge opens Assign modal → system highlights specialist providers for that category → In-Charge selects best provider (considering rating and job count) → optionally adds a note → status = <em>Assigned</em> → Provider notified.</p>
+      </div>
+    </div>
+    <div class="wf-arrow">↓</div>
+    <div class="wf-step">
+      <div class="wf-num">4</div>
+      <div class="wf-content">
+        <h4>🟧 IN PROGRESS — Provider Accepts & Starts Work</h4>
+        <p>Provider views job in "Pending" tab → clicks <em>Accept & Start</em> → status = <em>In Progress</em> → Student notified that work has started → Provider can also Reject (returns job to Verified for re-assignment).</p>
+      </div>
+    </div>
+    <div class="wf-arrow">↓</div>
+    <div class="wf-step">
+      <div class="wf-num">5</div>
+      <div class="wf-content">
+        <h4>🟩 COMPLETED — Provider Marks Work Done</h4>
+        <p>Provider opens job → clicks <em>Mark Complete</em> → fills mandatory completion note → optionally uploads proof photos → status = <em>Completed</em> → Student notified to rate the service → Provider job count incremented.</p>
+      </div>
+    </div>
+    <div class="wf-arrow">↓</div>
+    <div class="wf-step">
+      <div class="wf-num">6</div>
+      <div class="wf-content">
+        <h4>⭐ FEEDBACK — Student Rates the Service</h4>
+        <p>Student sees "Feedback Pending" prompt → opens complaint detail → submits 1–5 star rating and comment → status = <em>Closed</em> → Provider's average rating updated automatically.</p>
+      </div>
+    </div>
+    <div class="wf-arrow">↓</div>
+    <div class="wf-step">
+      <div class="wf-num">7</div>
+      <div class="wf-content">
+        <h4>🔘 CLOSED — Complaint Archived</h4>
+        <p>Complaint is permanently closed with full audit trail. All data contributes to analytics dashboards, provider performance metrics, and institutional reports.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section" id="s3-2">3.2 System Architecture Flow</h2>
+  <table class="doc">
+    <thead><tr><th>Layer</th><th>Component</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td>Presentation</td><td>HTML + CSS + Vanilla JS</td><td>Renders all 4 portals; handles user interaction; routes between pages via hash-based router</td></tr>
+      <tr><td>Business Logic</td><td>js/pages/*.js + js/components.js</td><td>Implements all portal features; manages complaint workflow state transitions</td></tr>
+      <tr><td>State Management</td><td>js/data.js (DB object)</td><td>In-memory data store simulating a real database; relationships between users, complaints, notifications</td></tr>
+      <tr><td>Authentication</td><td>js/auth.js</td><td>Login/logout/register; session persistence via sessionStorage; role-based route guards</td></tr>
+      <tr><td>Routing</td><td>js/router.js</td><td>Hash-based SPA routing (#login, #student-dashboard, etc.) with history support</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section" id="s3-3">3.3 Notification Workflow</h2>
+  <p>Every key action in the system triggers an automatic in-app notification to the relevant parties:</p>
+  <table class="doc">
+    <thead><tr><th>Trigger Action</th><th>Who Is Notified</th><th>Message</th></tr></thead>
+    <tbody>
+      <tr><td>Student submits complaint</td><td>Hostel In-Charge</td><td>"New complaint HMMS-XXXX submitted by [Student Name]"</td></tr>
+      <tr><td>In-Charge verifies complaint</td><td>Student</td><td>"Your complaint HMMS-XXXX has been verified!"</td></tr>
+      <tr><td>In-Charge assigns complaint</td><td>Provider + Student</td><td>Provider: "New job assigned: HMMS-XXXX"; Student: "Complaint assigned to [Provider]"</td></tr>
+      <tr><td>Provider accepts job</td><td>Student</td><td>"Work has started on your complaint HMMS-XXXX"</td></tr>
+      <tr><td>Provider completes job</td><td>Student</td><td>"Your complaint HMMS-XXXX has been resolved! Please rate the service."</td></tr>
+      <tr><td>In-Charge rejects complaint</td><td>Student</td><td>"Your complaint HMMS-XXXX has been rejected"</td></tr>
+    </tbody>
+  </table>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>Section 3: Project Workflow</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 4: SDLC
+═══════════════════════════════════════════════════════════ -->
+<div class="page" id="s4">
+  <h1 class="section">4. Software Development Lifecycle (SDLC)</h1>
+
+  <h2 class="section" id="s4-1">4.1 SDLC Model Used — Agile Incremental Model</h2>
+  <p>
+    The <strong>Agile Incremental SDLC model</strong> was adopted for this project. Development was divided into 7 phases (sprints), each delivering a functional increment of the system. This model was chosen because:
+  </p>
+  <ul>
+    <li>Requirements could be refined as each portal was built and reviewed.</li>
+    <li>Early delivery of a working login/auth layer allowed testing while other portals were built.</li>
+    <li>Feedback from each increment could be incorporated before the next was started.</li>
+    <li>Risk was contained — each phase was small, testable, and independently verifiable.</li>
+  </ul>
+
+  <div class="info-box green">
+    <p><strong>Key Advantage:</strong> With Agile Incremental, the student portal was functional on Day 1, and each subsequent day added a new portal — giving a fully working prototype very quickly rather than waiting for all components to be complete.</p>
+  </div>
+
+  <h2 class="section" id="s4-2">4.2 Phase-by-Phase SDLC Details</h2>
+
+  <!-- Phase 1 -->
+  <div class="sdlc-phase">
+    <div class="sdlc-label req">PHASE 1<br>Requirements<br>Analysis</div>
+    <div class="sdlc-body">
+      <h4>Requirements Gathering & Analysis</h4>
+      <ul>
+        <li>Identified 4 user roles: Student, In-Charge, Service Provider, Admin</li>
+        <li>Mapped 9 service categories (Plumbing, Electrical, IT, AC, etc.)</li>
+        <li>Defined 4 priority levels: Low, Medium, High, Emergency</li>
+        <li>Specified 7 complaint status stages in the lifecycle</li>
+        <li>Established notification requirements for each status change</li>
+        <li>Documented API endpoints for a full REST backend design</li>
+        <li>Created comprehensive database schema (User, Hostel, Complaint, Notification)</li>
+      </ul>
+      <p><strong>Output:</strong> Implementation Plan document with full schema, API design, and feature breakdown</p>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="sdlc-phase">
+    <div class="sdlc-label sys">PHASE 2<br>System<br>Design</div>
+    <div class="sdlc-body">
+      <h4>Architecture & System Design</h4>
+      <ul>
+        <li>Chose Agile Incremental approach: standalone HTML/CSS/JS prototype (no server dependency)</li>
+        <li>Designed hash-based SPA router for multi-page navigation</li>
+        <li>Designed the in-memory DB object (js/data.js) to simulate MongoDB collections</li>
+        <li>Planned modular file structure: auth, router, components, pages per role</li>
+        <li>Designed CSS design system: variables, glassmorphism theme, responsive grid</li>
+        <li>Planned Chart.js integration for analytics dashboards</li>
+      </ul>
+      <p><strong>Output:</strong> File structure plan, CSS design tokens, routing architecture, DB schema</p>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="sdlc-phase">
+    <div class="sdlc-label des">PHASE 3<br>UI/UX<br>Design</div>
+    <div class="sdlc-body">
+      <h4>Interface Design & Design System</h4>
+      <ul>
+        <li>Built complete CSS design system (600+ lines): color palette, typography, layout, components</li>
+        <li>Dark glassmorphism theme with vibrant gradient accents (indigo/cyan/amber)</li>
+        <li>Google Fonts: Inter + Plus Jakarta Sans for premium feel</li>
+        <li>Designed: sidebar, topbar, stat cards, complaint cards, modals, tables, forms, badges</li>
+        <li>Micro-animations: hover lifts, slide-up modals, slide-in toasts, floating orbs</li>
+        <li>Mobile-first responsive design with hamburger menu at 768px breakpoint</li>
+      </ul>
+      <p><strong>Output:</strong> css/main.css (complete design system)</p>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="sdlc-phase">
+    <div class="sdlc-label impl">PHASE 4<br>Implementation<br>(Core)</div>
+    <div class="sdlc-body">
+      <h4>Core System Implementation</h4>
+      <ul>
+        <li><strong>data.js:</strong> Complete in-memory DB with 8 users, 6 complaints, 2 hostels, 7 notifications and all CRUD helpers</li>
+        <li><strong>auth.js:</strong> Login, register, logout, session restore, role-based guards</li>
+        <li><strong>router.js:</strong> Hash-based SPA routing with route registration and history management</li>
+        <li><strong>components.js:</strong> Toast system, avatar generator, status/priority badges, sidebar builder, topbar, notification bell + panel, complaint detail modal, feedback modal with star rating</li>
+      </ul>
+      <p><strong>Output:</strong> Functional auth and shared UI layer</p>
+    </div>
+  </div>
+
+  <!-- Phase 5 -->
+  <div class="sdlc-phase">
+    <div class="sdlc-label impl">PHASE 5<br>Implementation<br>(Portals)</div>
+    <div class="sdlc-body">
+      <h4>Portal Implementation (4 Role Portals, 16 Pages)</h4>
+      <ul>
+        <li><strong>Login Page:</strong> Role tabs, demo credentials panel, auto-fill, floating orb background</li>
+        <li><strong>Register Page:</strong> Student self-registration with hostel/room selection</li>
+        <li><strong>Student Portal (3 pages):</strong> Dashboard + Chart, Submit Complaint + image upload, My Complaints + filters</li>
+        <li><strong>In-Charge Portal (3 pages):</strong> Dashboard + 2 charts + urgent panel, Complaints table + verify/assign/reject, Reports + provider table</li>
+        <li><strong>Provider Portal (3 pages):</strong> Dashboard + performance ring, Jobs with 3 tabs, Performance + rating distribution</li>
+        <li><strong>Admin Portal (5 pages):</strong> Dashboard + 3 charts, Manage Users CRUD, Manage Hostels CRUD, Providers cards, System Reports + leaderboard</li>
+      </ul>
+      <p><strong>Output:</strong> 6 portal JS files, 16 pages, fully interactive</p>
+    </div>
+  </div>
+
+  <!-- Phase 6 -->
+  <div class="sdlc-phase">
+    <div class="sdlc-label test">PHASE 6<br>Testing &<br>Verification</div>
+    <div class="sdlc-body">
+      <h4>Testing & Quality Assurance</h4>
+      <ul>
+        <li><strong>Functional Testing:</strong> Complete complaint workflow tested end-to-end (submit → verify → assign → accept → complete → feedback)</li>
+        <li><strong>Role-based Testing:</strong> All 4 roles tested with demo credentials</li>
+        <li><strong>UI Testing:</strong> Modal open/close, toast notifications, notification panel, filter/search functionality</li>
+        <li><strong>Responsive Testing:</strong> Desktop (1920px), Laptop (1366px), Tablet (768px), Mobile (375px)</li>
+        <li><strong>Edge Case Testing:</strong> Empty states, zero-complaint dashboards, provider rejection flow</li>
+        <li><strong>Browser Testing:</strong> Opened in Chrome via file:// protocol — all features verified</li>
+      </ul>
+      <p><strong>Output:</strong> Verified working prototype with all 4 portals functional</p>
+    </div>
+  </div>
+
+  <!-- Phase 7 -->
+  <div class="sdlc-phase">
+    <div class="sdlc-label dep">PHASE 7<br>Deployment &<br>Documentation</div>
+    <div class="sdlc-body">
+      <h4>Deployment & Documentation</h4>
+      <ul>
+        <li>App deployed as static files directly to user's desktop (no server required)</li>
+        <li>Pre-seeded demo data: 8 users across all roles, 6 complaints in various stages</li>
+        <li>Demo credentials documented on the login page itself for easy access</li>
+        <li>Walkthrough artifact created with feature checklist</li>
+        <li>This project documentation report created</li>
+        <li>Production deployment path documented (Vercel + Render + MongoDB Atlas)</li>
+      </ul>
+      <p><strong>Output:</strong> Live prototype + documentation</p>
+    </div>
+  </div>
+
+  <!-- Phase 8 -->
+  <div class="sdlc-phase">
+    <div class="sdlc-label maint">PHASE 8<br>Maintenance &<br>Enhancement</div>
+    <div class="sdlc-body">
+      <h4>Ongoing Maintenance Plan</h4>
+      <ul>
+        <li>Migrate data.js to real MongoDB Atlas database</li>
+        <li>Replace JS auth with Node.js + JWT token-based authentication</li>
+        <li>Add real file storage via Cloudinary API</li>
+        <li>Implement email/SMS notifications via Nodemailer / Twilio</li>
+        <li>Add Socket.io for real-time live updates</li>
+        <li>Conduct user acceptance testing (UAT) with actual hostel students</li>
+      </ul>
+      <p><strong>Status:</strong> Planned for Phase 2 production release</p>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>Section 4: SDLC</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 5: PROBLEMS & SOLUTIONS
+═══════════════════════════════════════════════════════════ -->
+<div class="page" id="s5">
+  <h1 class="section">5. Problems Faced During Development & Solutions</h1>
+
+  <p>The following challenges were encountered during the development of Hostel Care and the corresponding solutions that were implemented:</p>
+
+  <!-- Problem 1 -->
+  <div class="prob-sol">
+    <div class="prob-header">
+      <span style="font-size:14pt">⚠️</span>
+      <strong>Problem 1: Node.js Not Installed — Full Stack Cannot Run</strong>
+    </div>
+    <div class="prob-body">
+      The originally planned technology stack required Node.js, npm, and npx to scaffold a React + Vite + Tailwind CSS frontend and a Node.js + Express.js backend. When the development environment was checked, Node.js was not installed on the user's machine. Running <code>npx create-vite@latest</code> resulted in a "command not recognized" error. This blocked the entire original plan.
+    </div>
+    <div class="sol-header">
+      <span style="font-size:14pt">✅</span>
+      <strong>Solution: Rearchitected as Standalone HTML/CSS/JS Single-Page Application</strong>
+    </div>
+    <div class="sol-body">
+      The project was reengineered as a <strong>pure HTML + CSS + Vanilla JavaScript</strong> application that runs directly from the file system with zero installation. Chart.js was loaded via CDN. A custom hash-based router replaced React Router. An in-memory JavaScript object (DB) replaced MongoDB. All 4 portals were built as vanilla JS modules. Result: the app opens instantly by double-clicking index.html — no server, no build step.
+    </div>
+  </div>
+
+  <!-- Problem 2 -->
+  <div class="prob-sol">
+    <div class="prob-header">
+      <span style="font-size:14pt">⚠️</span>
+      <strong>Problem 2: Client-Side Routing Without a Framework</strong>
+    </div>
+    <div class="prob-body">
+      Without React and React Router, implementing multi-page navigation (16 different pages across 4 portals) that maintains browser history, supports direct URL linking, and cleanly unmounts previous pages was a significant challenge. Traditional multi-HTML-file approaches would have required duplicating the sidebar/topbar on every page.
+    </div>
+    <div class="sol-header">
+      <span style="font-size:14pt">✅</span>
+      <strong>Solution: Custom Hash-Based SPA Router</strong>
+    </div>
+    <div class="sol-body">
+      A lightweight custom router (router.js, ~30 lines) was built using the <code>window.location.hash</code> API and the <code>hashchange</code> event. Each "page" is a JavaScript function that renders HTML into the <code>#app</code> div. Route guards check authentication before rendering. The sidebar is rebuilt on each navigation but with consistent HTML generation from a shared <code>buildSidebar()</code> function — avoiding code duplication. This cleanly replicated React Router behaviour without any library.
+    </div>
+  </div>
+
+  <!-- Problem 3 -->
+  <div class="prob-sol">
+    <div class="prob-header">
+      <span style="font-size:14pt">⚠️</span>
+      <strong>Problem 3: State Management Without React/Redux</strong>
+    </div>
+    <div class="prob-body">
+      In a React application, state is managed through useState hooks and Context API. Without these, maintaining shared application state (current user, complaint list, notifications) across 16 different pages — while keeping the data reactive and consistent — was a major architectural challenge.
+    </div>
+    <div class="sol-header">
+      <span style="font-size:14pt">✅</span>
+      <strong>Solution: Centralised In-Memory DB Object + Session Storage</strong>
+    </div>
+    <div class="sol-body">
+      A single global <code>DB</code> object (data.js) serves as the application's state store — analogous to a MongoDB database. All pages read from and write to this object. Since all pages run in the same browser session, the DB object persists across page navigations. The current user is persisted to <code>sessionStorage</code> (survives page refresh). This approach is similar to a Vuex store or Redux store — a single source of truth, mutated through controlled methods.
+    </div>
+  </div>
+
+  <!-- Problem 4 -->
+  <div class="prob-sol">
+    <div class="prob-header">
+      <span style="font-size:14pt">⚠️</span>
+      <strong>Problem 4: Image Upload Without a Backend / Cloudinary</strong>
+    </div>
+    <div class="prob-body">
+      The planned system included Cloudinary for file storage. Without a backend, file upload requires server-side handling. Users expect to see their uploaded images immediately as thumbnails. Without the backend, the images would be lost between page navigations.
+    </div>
+    <div class="sol-header">
+      <span style="font-size:14pt">✅</span>
+      <strong>Solution: FileReader API with Base64 In-Memory Storage</strong>
+    </div>
+    <div class="sol-body">
+      The FileReader Web API was used to convert uploaded images to Base64-encoded data URLs in the browser. These URLs are stored directly in the complaint object's <code>images</code> array. This provides: (a) instant thumbnail preview in the upload zone, (b) persistence of images within the session, (c) display in complaint detail modals. This approach fully simulates Cloudinary's behaviour in a no-backend environment.
+    </div>
+  </div>
+
+  <!-- Problem 5 -->
+  <div class="prob-sol">
+    <div class="prob-header">
+      <span style="font-size:14pt">⚠️</span>
+      <strong>Problem 5: Chart Rendering Timing Issues</strong>
+    </div>
+    <div class="prob-body">
+      Chart.js requires the canvas element to exist in the DOM before <code>new Chart(ctx, ...)</code> is called. Since pages are rendered by injecting HTML strings via <code>innerHTML</code>, the canvas elements are often not yet inserted into the DOM by the time the chart initialization code runs — causing "Cannot read property getContext of null" errors.
+    </div>
+    <div class="sol-header">
+      <span style="font-size:14pt">✅</span>
+      <strong>Solution: setTimeout Deferred Initialization</strong>
+    </div>
+    <div class="sol-body">
+      All Chart.js initialization code was wrapped in <code>setTimeout(() => { ... }, 100)</code> after the HTML is injected. This pushes chart initialization to the next event loop tick, ensuring the DOM has been fully painted before <code>document.getElementById()</code> is called. Additionally, optional chaining (<code>?.getContext('2d')</code>) was used to silently skip missing elements, preventing cascade errors.
+    </div>
+  </div>
+
+  <!-- Problem 6 -->
+  <div class="prob-sol">
+    <div class="prob-header">
+      <span style="font-size:14pt">⚠️</span>
+      <strong>Problem 6: Event Handler Scope Loss After innerHTML Re-render</strong>
+    </div>
+    <div class="prob-body">
+      When pages are re-rendered (e.g., after filtering complaints, verifying a complaint), the entire page HTML is replaced via <code>innerHTML</code>. Any previously attached event listeners (via <code>addEventListener</code>) are lost. Additionally, functions called from inline <code>onclick</code> attributes needed to be globally accessible.
+    </div>
+    <div class="sol-header">
+      <span style="font-size:14pt">✅</span>
+      <strong>Solution: window-scoped Functions + Inline onclick Attributes</strong>
+    </div>
+    <div class="sol-body">
+      All interactive functions (verify, assign, accept, complete, etc.) were attached to the <code>window</code> object (<code>window.functionName = function() {...}</code>), making them globally callable from inline <code>onclick</code> attributes in HTML strings. Local filter/search handlers within a page's scope were re-registered as <code>window</code> functions each time the page renders. This pattern eliminated the event listener loss problem entirely.
+    </div>
+  </div>
+
+  <!-- Problem 7 -->
+  <div class="prob-sol">
+    <div class="prob-header">
+      <span style="font-size:14pt">⚠️</span>
+      <strong>Problem 7: Role-based Access Control Without JWT Middleware</strong>
+    </div>
+    <div class="prob-body">
+      Without a backend, there is no server-side JWT middleware to enforce role-based access. Any user who knows a URL hash (e.g., #admin-users) could theoretically navigate there directly, even if they are not an admin.
+    </div>
+    <div class="sol-header">
+      <span style="font-size:14pt">✅</span>
+      <strong>Solution: Client-Side Route Guards via Auth.guard()</strong>
+    </div>
+    <div class="sol-body">
+      Every page render function begins with <code>Auth.guard(['allowedRole'], callback)</code>. This checks the current user's role against the allowed roles array. If the check fails, it calls <code>showToast('Access denied', 'error')</code> and stops rendering. The hashchange event listener also checks authentication status on every navigation. While not as secure as server-side JWT (since client-side JS can be modified), it fully simulates role-based access control for the prototype context.
+    </div>
+  </div>
+
+  <!-- Problem 8 -->
+  <div class="prob-sol">
+    <div class="prob-header">
+      <span style="font-size:14pt">⚠️</span>
+      <strong>Problem 8: Mobile Responsiveness of Complex Layouts</strong>
+    </div>
+    <div class="prob-body">
+      The sidebar-based layout with a fixed topbar, multi-column stat grids, and wide data tables creates significant challenges on small screens (320px–768px). Elements overflow, tables become unreadable, and the sidebar takes up the entire screen.
+    </div>
+    <div class="sol-header">
+      <span style="font-size:14pt">✅</span>
+      <strong>Solution: CSS Breakpoints + Off-Canvas Sidebar + Overflow Wrapping</strong>
+    </div>
+    <div class="sol-body">
+      At 768px breakpoint: sidebar transforms to an off-canvas drawer (translateX(-100%)) triggered by a hamburger button; topbar extends full-width; main content removes left margin. Grid layouts collapse from 3-col → 2-col → 1-col. Stat grids go to 1×1 on 480px. Tables are wrapped in <code>.table-wrap</code> with horizontal scroll. Filter bars become vertical. Modals have full-width padding. The app is fully usable on a 375px mobile device.
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>Section 5: Problems & Solutions</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 6: DATABASE SCHEMA
+═══════════════════════════════════════════════════════════ -->
+<div class="page" id="s6">
+  <h1 class="section">6. Database Schema</h1>
+  <p>The following schema represents the production MongoDB data model. In the current prototype, this is simulated via the in-memory DB object in js/data.js.</p>
+
+  <h2 class="section">6.1 User Collection</h2>
+  <table class="doc">
+    <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>_id</td><td>ObjectId</td><td>Yes</td><td>Auto-generated unique identifier</td></tr>
+      <tr><td>name</td><td>String</td><td>Yes</td><td>Full name of the user</td></tr>
+      <tr><td>email</td><td>String (unique)</td><td>Yes</td><td>Login email address</td></tr>
+      <tr><td>password</td><td>String (hashed)</td><td>Yes</td><td>bcrypt-hashed password (min 6 chars)</td></tr>
+      <tr><td>role</td><td>Enum</td><td>Yes</td><td>student | incharge | provider | admin</td></tr>
+      <tr><td>hostelId</td><td>ObjectId ref</td><td>Conditional</td><td>Required for students and in-charges</td></tr>
+      <tr><td>roomNumber</td><td>String</td><td>Conditional</td><td>Required for students (e.g. A-204)</td></tr>
+      <tr><td>phone</td><td>String</td><td>No</td><td>Contact number</td></tr>
+      <tr><td>avatar</td><td>String (URL)</td><td>No</td><td>Cloudinary profile image URL</td></tr>
+      <tr><td>specializations</td><td>[String]</td><td>Provider only</td><td>Array of service categories the provider handles</td></tr>
+      <tr><td>rating</td><td>Number</td><td>Provider only</td><td>Average star rating (1–5)</td></tr>
+      <tr><td>completedJobs</td><td>Number</td><td>Provider only</td><td>Lifetime completed job count</td></tr>
+      <tr><td>isActive</td><td>Boolean</td><td>Yes</td><td>Account active/deactivated status</td></tr>
+      <tr><td>joinedAt</td><td>Date</td><td>Yes</td><td>Account creation timestamp</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">6.2 Complaint Collection</h2>
+  <table class="doc">
+    <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>_id</td><td>ObjectId</td><td>Auto-generated</td></tr>
+      <tr><td>ticketId</td><td>String</td><td>Human-readable ID: HMMS-0001, HMMS-0002…</td></tr>
+      <tr><td>studentId</td><td>ObjectId ref User</td><td>The student who submitted the complaint</td></tr>
+      <tr><td>hostelId</td><td>ObjectId ref Hostel</td><td>The hostel where the issue exists</td></tr>
+      <tr><td>roomNumber</td><td>String</td><td>Room number of the issue location</td></tr>
+      <tr><td>category</td><td>Enum (9 values)</td><td>Service category (Plumbing, Electrical, etc.)</td></tr>
+      <tr><td>title</td><td>String (max 100)</td><td>Brief title of the issue</td></tr>
+      <tr><td>description</td><td>String (min 20)</td><td>Detailed description of the problem</td></tr>
+      <tr><td>images</td><td>[String]</td><td>Array of Cloudinary URLs for issue evidence photos</td></tr>
+      <tr><td>priority</td><td>Enum</td><td>low | medium | high | emergency</td></tr>
+      <tr><td>status</td><td>Enum (7 values)</td><td>submitted | verified | assigned | in_progress | completed | rejected | closed</td></tr>
+      <tr><td>assignedTo</td><td>ObjectId ref User</td><td>The service provider assigned to this complaint</td></tr>
+      <tr><td>inchargeNote</td><td>String</td><td>Notes added by in-charge during verification/assignment</td></tr>
+      <tr><td>providerNote</td><td>String</td><td>Completion notes added by service provider</td></tr>
+      <tr><td>completionImages</td><td>[String]</td><td>Proof-of-work photos uploaded by provider</td></tr>
+      <tr><td>feedback</td><td>Object</td><td>{ rating: Number, comment: String, createdAt: Date }</td></tr>
+      <tr><td>timeline</td><td>[Object]</td><td>Array of { status, note, timestamp } — full audit trail</td></tr>
+      <tr><td>createdAt</td><td>Date</td><td>Complaint submission time</td></tr>
+      <tr><td>updatedAt</td><td>Date</td><td>Last modification time</td></tr>
+      <tr><td>resolvedAt</td><td>Date</td><td>Timestamp when status changed to completed</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">6.3 Hostel Collection</h2>
+  <table class="doc">
+    <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>_id</td><td>ObjectId</td><td>Auto-generated</td></tr>
+      <tr><td>name</td><td>String</td><td>Hostel name (e.g. Chandrika Hostel)</td></tr>
+      <tr><td>location</td><td>String</td><td>Physical location description</td></tr>
+      <tr><td>inchargeId</td><td>ObjectId ref User</td><td>The assigned in-charge for this hostel</td></tr>
+      <tr><td>totalRooms</td><td>Number</td><td>Total capacity of the hostel</td></tr>
+      <tr><td>wings</td><td>[String]</td><td>Block/wing names (e.g. ["Block A", "Block B"])</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">6.4 Notification Collection</h2>
+  <table class="doc">
+    <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>_id</td><td>ObjectId</td><td>Auto-generated</td></tr>
+      <tr><td>userId</td><td>ObjectId ref User</td><td>Recipient of the notification</td></tr>
+      <tr><td>message</td><td>String (HTML)</td><td>Notification message with HTML bold formatting</td></tr>
+      <tr><td>type</td><td>Enum</td><td>complaint | assignment | update | feedback</td></tr>
+      <tr><td>refId</td><td>ObjectId ref Complaint</td><td>The related complaint — clicking opens its detail</td></tr>
+      <tr><td>isRead</td><td>Boolean</td><td>Read/unread state</td></tr>
+      <tr><td>createdAt</td><td>Date</td><td>Notification creation timestamp</td></tr>
+    </tbody>
+  </table>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>Section 6: Database Schema</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 7: API DESIGN
+═══════════════════════════════════════════════════════════ -->
+<div class="page" id="s7">
+  <h1 class="section">7. API Design & Endpoints</h1>
+  <p>The following REST API endpoints are designed for the production Node.js + Express backend. In the prototype, these are simulated by the in-memory DB methods.</p>
+
+  <h2 class="section">7.1 Authentication Endpoints <code style="background:#f3f4f6;padding:2px 8px;border-radius:4px;font-size:10pt">/api/auth</code></h2>
+  <table class="doc">
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Access</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span style="color:#16a34a;font-weight:700">POST</span></td><td>/api/auth/register</td><td>Public</td><td>Student self-registration. Returns JWT access token.</td></tr>
+      <tr><td><span style="color:#16a34a;font-weight:700">POST</span></td><td>/api/auth/login</td><td>Public</td><td>Login for all roles. Returns JWT + refresh token.</td></tr>
+      <tr><td><span style="color:#16a34a;font-weight:700">POST</span></td><td>/api/auth/logout</td><td>Auth</td><td>Invalidates refresh token.</td></tr>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/auth/me</td><td>Auth</td><td>Returns current user profile from JWT payload.</td></tr>
+      <tr><td><span style="color:#d97706;font-weight:700">PATCH</span></td><td>/api/auth/change-password</td><td>Auth</td><td>Update user password (requires current password).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">7.2 Complaint Endpoints <code style="background:#f3f4f6;padding:2px 8px;border-radius:4px;font-size:10pt">/api/complaints</code></h2>
+  <table class="doc">
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Access</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span style="color:#16a34a;font-weight:700">POST</span></td><td>/api/complaints</td><td>Student</td><td>Submit new complaint with multipart form (images)</td></tr>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/complaints</td><td>InCharge, Admin</td><td>Get all complaints with filters (status, priority, search, page)</td></tr>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/complaints/my</td><td>Student</td><td>Get current student's complaints</td></tr>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/complaints/:id</td><td>Auth</td><td>Get single complaint with full timeline</td></tr>
+      <tr><td><span style="color:#d97706;font-weight:700">PATCH</span></td><td>/api/complaints/:id/verify</td><td>InCharge</td><td>Verify complaint; optional inchargeNote</td></tr>
+      <tr><td><span style="color:#d97706;font-weight:700">PATCH</span></td><td>/api/complaints/:id/assign</td><td>InCharge</td><td>Assign providerId + inchargeNote</td></tr>
+      <tr><td><span style="color:#d97706;font-weight:700">PATCH</span></td><td>/api/complaints/:id/reject</td><td>InCharge</td><td>Reject complaint; notify student</td></tr>
+      <tr><td><span style="color:#d97706;font-weight:700">PATCH</span></td><td>/api/complaints/:id/status</td><td>Provider</td><td>Update status (in_progress / completed) + providerNote + images</td></tr>
+      <tr><td><span style="color:#16a34a;font-weight:700">POST</span></td><td>/api/complaints/:id/feedback</td><td>Student</td><td>Submit star rating + comment after completion</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">7.3 Provider & Admin Endpoints</h2>
+  <table class="doc">
+    <thead><tr><th>Method</th><th>Endpoint</th><th>Access</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/providers</td><td>InCharge, Admin</td><td>List all active providers (with optional category filter)</td></tr>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/providers/assigned</td><td>Provider</td><td>Get current provider's assigned jobs</td></tr>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/providers/:id/stats</td><td>Admin</td><td>Get provider performance statistics</td></tr>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/admin/users</td><td>Admin</td><td>List all users with role filter and pagination</td></tr>
+      <tr><td><span style="color:#16a34a;font-weight:700">POST</span></td><td>/api/admin/users</td><td>Admin</td><td>Create new user of any role</td></tr>
+      <tr><td><span style="color:#d97706;font-weight:700">PATCH</span></td><td>/api/admin/users/:id</td><td>Admin</td><td>Update user details or toggle active status</td></tr>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/admin/analytics</td><td>Admin</td><td>System-wide analytics (by status, category, priority, resolution time)</td></tr>
+      <tr><td><span style="color:#2563eb;font-weight:700">GET</span></td><td>/api/notifications</td><td>Auth</td><td>Get current user's notifications (sorted by date)</td></tr>
+      <tr><td><span style="color:#d97706;font-weight:700">PATCH</span></td><td>/api/notifications/read-all</td><td>Auth</td><td>Mark all notifications as read</td></tr>
+    </tbody>
+  </table>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>Section 7: API Design</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 8: TECHNOLOGY STACK
+═══════════════════════════════════════════════════════════ -->
+<div class="page" id="s8">
+  <h1 class="section">8. Technology Stack</h1>
+
+  <h2 class="section">8.1 Prototype (Current)</h2>
+  <div class="tech-grid">
+    <div class="tech-card"><div class="icon">🌐</div><h4>HTML5</h4><p>Semantic markup, single index.html entry point, canvas elements for Chart.js</p></div>
+    <div class="tech-card"><div class="icon">🎨</div><h4>Vanilla CSS3</h4><p>600+ lines custom design system. CSS variables, flexbox, grid, animations, glassmorphism, responsive breakpoints</p></div>
+    <div class="tech-card"><div class="icon">⚡</div><h4>Vanilla JavaScript (ES6+)</h4><p>Modules: auth, router, components, data, page-level scripts. Arrow functions, destructuring, template literals, async patterns</p></div>
+    <div class="tech-card"><div class="icon">📊</div><h4>Chart.js 4.4 (CDN)</h4><p>Bar charts, doughnut charts, pie charts for analytics dashboards. Loaded via jsDelivr CDN</p></div>
+    <div class="tech-card"><div class="icon">🔤</div><h4>Google Fonts</h4><p>Inter (body text) + Plus Jakarta Sans (headings/display). Loaded via fonts.googleapis.com</p></div>
+    <div class="tech-card"><div class="icon">💾</div><h4>Session Storage</h4><p>Browser sessionStorage for user session persistence across page navigations without a backend</p></div>
+  </div>
+
+  <h2 class="section">8.2 Production Stack (Planned)</h2>
+  <div class="tech-grid">
+    <div class="tech-card"><div class="icon">⚛️</div><h4>React 18 + Vite</h4><p>Frontend framework with fast HMR build. Component-based architecture for maintainable portal pages</p></div>
+    <div class="tech-card"><div class="icon">💨</div><h4>Tailwind CSS</h4><p>Utility-first CSS framework. Replaces vanilla CSS while keeping the same design language</p></div>
+    <div class="tech-card"><div class="icon">🟢</div><h4>Node.js + Express.js</h4><p>REST API backend. Handles auth, complaint CRUD, file upload middleware (Multer), notification dispatch</p></div>
+    <div class="tech-card"><div class="icon">🍃</div><h4>MongoDB + Mongoose</h4><p>NoSQL database for flexible complaint/user documents. Mongoose for schema validation and relationships</p></div>
+    <div class="tech-card"><div class="icon">🔐</div><h4>JSON Web Tokens (JWT)</h4><p>Stateless authentication. Access token (15min) + Refresh token (7 days). httpOnly cookie storage</p></div>
+    <div class="tech-card"><div class="icon">☁️</div><h4>Cloudinary</h4><p>Cloud-based image storage and CDN. Multer middleware uploads to Cloudinary; returns secure URLs</p></div>
+    <div class="tech-card"><div class="icon">🔌</div><h4>Socket.io</h4><p>Real-time notifications via WebSocket. Pushes status updates instantly without polling</p></div>
+    <div class="tech-card"><div class="icon">📧</div><h4>Nodemailer / SendGrid</h4><p>Email notification delivery for complaint updates, assignment alerts, resolution notices</p></div>
+  </div>
+
+  <h2 class="section">8.3 Deployment Plan</h2>
+  <table class="doc">
+    <thead><tr><th>Component</th><th>Platform</th><th>Plan</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend (React)</td><td>Vercel</td><td>Free Hobby</td><td>Auto-deploy from GitHub main branch</td></tr>
+      <tr><td>Backend (Express)</td><td>Render</td><td>Free Web Service</td><td>Auto-deploy from GitHub, env vars in dashboard</td></tr>
+      <tr><td>Database</td><td>MongoDB Atlas</td><td>Free M0 cluster</td><td>512MB storage, shared cluster</td></tr>
+      <tr><td>Image Storage</td><td>Cloudinary</td><td>Free tier</td><td>25GB storage, 25GB bandwidth/month</td></tr>
+      <tr><td>Version Control</td><td>GitHub</td><td>Free</td><td>Mono-repo with /client and /server directories</td></tr>
+    </tbody>
+  </table>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>Section 8: Technology Stack</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 9–12: REMAINING SECTIONS
+═══════════════════════════════════════════════════════════ -->
+<div class="page" id="s9">
+  <h1 class="section">9. UI/UX Design Decisions</h1>
+
+  <h2 class="section">9.1 Design Philosophy</h2>
+  <p>The Hostel Care interface was designed with three guiding principles:</p>
+  <ol>
+    <li><strong>Premium First Impression:</strong> The first screen a user sees (login page) features a hero panel with floating gradient orbs, a tagline, and a live demo credentials box. The form panel uses glassmorphism with a glow effect. Users should feel they are using a professional, modern application.</li>
+    <li><strong>Clarity Over Decoration:</strong> Despite the rich visual design, every element serves a functional purpose. Priority badges use distinct color coding (green/blue/amber/red). Status badges are visually differentiated. Charts use consistent color palettes across all dashboards.</li>
+    <li><strong>Contextual Helpfulness:</strong> The system provides contextual guidance at every step. The Submit Complaint page explains "What happens next." The Assign Provider modal highlights specialist providers. Urgent actions are surfaced on the in-charge dashboard.</li>
+  </ol>
+
+  <h2 class="section">9.2 Design System Tokens</h2>
+  <table class="doc">
+    <thead><tr><th>Token</th><th>Value</th><th>Usage</th></tr></thead>
+    <tbody>
+      <tr><td>--accent</td><td>#6366f1 (Indigo)</td><td>Primary buttons, active nav items, links</td></tr>
+      <tr><td>--accent-2</td><td>#06b6d4 (Cyan)</td><td>Secondary highlights, info badges, chart accents</td></tr>
+      <tr><td>--accent-3</td><td>#f59e0b (Amber)</td><td>Warnings, ratings stars, high priority</td></tr>
+      <tr><td>--success</td><td>#10b981 (Emerald)</td><td>Completed status, success toasts, positive stats</td></tr>
+      <tr><td>--danger</td><td>#ef4444 (Red)</td><td>Emergency priority, rejected status, error messages</td></tr>
+      <tr><td>--bg-base</td><td>#0a0d1a</td><td>Root dark background</td></tr>
+      <tr><td>--bg-card</td><td>rgba(255,255,255,0.04)</td><td>Card surfaces (glassmorphism)</td></tr>
+      <tr><td>--font-main</td><td>Inter</td><td>Body text, labels, data values</td></tr>
+      <tr><td>--font-display</td><td>Plus Jakarta Sans</td><td>Headings, stat values, logo text</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">9.3 Accessibility Considerations</h2>
+  <ul>
+    <li>All interactive elements have visible focus states via border-color and box-shadow changes</li>
+    <li>Color is never the sole indicator — icons and text labels accompany all status badges</li>
+    <li>Contrast ratio maintained at ≥4.5:1 for all text on dark backgrounds</li>
+    <li>Touch targets are minimum 44px × 44px for mobile usability</li>
+    <li>Form labels are explicitly associated with inputs via label[for] attributes</li>
+  </ul>
+
+  <hr class="divider" />
+
+  <h1 class="section" id="s10">10. Service Categories</h1>
+  <p>The system supports 9 maintenance service categories, each handled by specialist providers:</p>
+  <table class="doc">
+    <thead><tr><th>#</th><th>Category</th><th>Common Issues</th><th>Avg Resolution</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>🔧 Plumbing</td><td>Leaking taps, blocked drains, pipe bursts, toilet flushing issues</td><td>24–48 hrs</td></tr>
+      <tr><td>2</td><td>⚡ Electrical</td><td>Power sockets, wiring, circuit breakers, light fittings, switches</td><td>4–24 hrs</td></tr>
+      <tr><td>3</td><td>💻 Computer Repair</td><td>Hardware faults, OS issues, peripheral repairs (lab computers)</td><td>24–72 hrs</td></tr>
+      <tr><td>4</td><td>❄️ Air Conditioner Repair</td><td>AC not cooling, refrigerant refill, filter cleaning, unit failure</td><td>12–48 hrs</td></tr>
+      <tr><td>5</td><td>🪵 Carpentry</td><td>Door hinges, wardrobe repairs, furniture fixing, window frames</td><td>24–48 hrs</td></tr>
+      <tr><td>6</td><td>🧹 Housekeeping</td><td>Deep cleaning, pest control, common area maintenance</td><td>4–24 hrs</td></tr>
+      <tr><td>7</td><td>📶 Internet/Wi-Fi Support</td><td>Slow speeds, connectivity drops, router issues, cable faults</td><td>2–24 hrs</td></tr>
+      <tr><td>8</td><td>💧 Water Supply Issues</td><td>No hot water, water pressure problems, geyser faults, tank issues</td><td>6–48 hrs</td></tr>
+      <tr><td>9</td><td>🛠️ Other Maintenance</td><td>Any issue not covered by above categories</td><td>Variable</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider" />
+
+  <h1 class="section" id="s11">11. Future Enhancements</h1>
+  <table class="doc">
+    <thead><tr><th>Enhancement</th><th>Priority</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Real Backend (Node.js + MongoDB)</td><td>🔴 High</td><td>Replace in-memory DB with actual REST API and persistent database</td></tr>
+      <tr><td>SMS Notifications (Twilio)</td><td>🔴 High</td><td>Send SMS alerts to students and providers on status changes</td></tr>
+      <tr><td>Email Notifications (SendGrid)</td><td>🟡 Medium</td><td>Daily digest emails, assignment notifications, resolution alerts</td></tr>
+      <tr><td>Real-time Updates (Socket.io)</td><td>🟡 Medium</td><td>Push live notification badge updates without page refresh</td></tr>
+      <tr><td>Complaint Escalation</td><td>🟡 Medium</td><td>Auto-escalate complaints unresolved after SLA (e.g. 48hrs for high priority)</td></tr>
+      <tr><td>SLA Tracking Dashboard</td><td>🟡 Medium</td><td>Show time remaining for each complaint against its SLA target</td></tr>
+      <tr><td>QR Code Room Scanning</td><td>🟢 Low</td><td>Student scans room QR to auto-fill hostel/room in complaint form</td></tr>
+      <tr><td>Mobile App (React Native)</td><td>🟢 Low</td><td>Native iOS/Android app wrapping the same business logic</td></tr>
+      <tr><td>Multi-language Support</td><td>🟢 Low</td><td>Tamil, Hindi, and other regional language UI options</td></tr>
+      <tr><td>Complaint Analytics Export</td><td>🟢 Low</td><td>Export complaint data and reports as CSV/PDF/Excel</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider" />
+
+  <h1 class="section" id="s12">12. Conclusion</h1>
+  <p>
+    The <strong>Hostel Care — Hostel Maintenance Management System</strong> represents a complete, end-to-end digital solution for student hostel maintenance management. The prototype delivers all 4 portals (Student, In-Charge, Provider, Admin) with 16 fully functional pages, a complete complaint workflow from submission to feedback, real-time in-app notifications, comprehensive analytics dashboards, and a mobile-responsive design.
+  </p>
+  <p>
+    The project successfully overcame 8 significant technical challenges — most notably the adaptation from a full React + Node.js stack to a zero-dependency standalone browser application when the runtime environment lacked Node.js. This demonstrates the development team's ability to pivot quickly and deliver equivalent functionality through creative architectural solutions.
+  </p>
+  <p>
+    The system is immediately usable as a working prototype for demonstrations, stakeholder reviews, and user acceptance testing. The path to production is well-defined — migrating the in-memory data layer to MongoDB Atlas and connecting it to a Node.js + Express API, while the frontend HTML structure can be directly ported to React components.
+  </p>
+
+  <div class="info-box green">
+    <p><strong>Project Status:</strong> ✅ Prototype Complete & Functional. Open <code>index.html</code> in any browser to run the application. All 4 portals are accessible with demo credentials. The full complaint lifecycle has been tested end-to-end.</p>
+  </div>
+
+  <div style="text-align:center;margin-top:40px;padding:32px;background:#f9fafb;border-radius:12px;border:1px solid #e5e7eb">
+    <div style="font-size:32pt;margin-bottom:8px">🏠</div>
+    <h3 style="font-size:14pt;color:#1a56db;margin-bottom:6px">Hostel Care — Maintenance Management System</h3>
+    <p style="font-size:10pt;color:#6b7280;margin:0">Document Version 1.0 · June 2026 · All Rights Reserved</p>
+    <p style="font-size:9pt;color:#9ca3af;margin-top:8px">This document is for internal project reference only.</p>
+  </div>
+
+  <div class="doc-footer">
+    <span>Hostel Care — HMMS Project Documentation v1.0</span>
+    <span>Section 9–12 · End of Document</span>
+  </div>
+</div>
+
+</body>
+</html>
